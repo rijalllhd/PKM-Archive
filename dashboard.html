@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#080d35" />
     <title>Dashboard · PKM Archive — IPB University</title>
+    <link rel="icon" type="image/png" href="./logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -15,9 +16,7 @@
       <nav class="nav container" aria-label="Main navigation">
         <a class="brand" href="/" aria-label="PKM Archive home">
           <span class="brand-mark">
-            <svg viewBox="0 0 40 40" aria-hidden="true">
-              <path d="M5 11h30v23H5zM3 5h34v7H3zM15 20h10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-            </svg>
+            <img src="./logo.png" alt="" />
           </span>
           <span>PKM <span>Archive</span></span>
         </a>
@@ -27,7 +26,7 @@
         </button>
 
         <div class="nav-links" hidden id="nav-links">
-          <a href="#dashboard">Dashboard</a><a href="#demo-archive">Arsip</a><a href="#idea-playground">Permainan ide</a>
+          <a href="#dashboard">Dashboard</a><a href="#demo-archive">Arsip</a><a href="#favorite-projects">Judul favorit</a><a href="#idea-playground">Permainan ide</a>
         </div>
 
         <div class="nav-actions">
@@ -39,7 +38,7 @@
           <span class="archive-label">AKSES MAHASISWA IPB</span>
           <h1>Masuk ke PKM Archive</h1>
           <p>Gunakan akun Google kampus <strong>@apps.ipb.ac.id</strong> untuk membuka arsip dan menyimpan progres permainanmu.</p>
-          <button type="button" class="login-btn" id="google-login" disabled>Masuk dengan Google IPB</button>
+          <button type="button" class="login-btn" id="google-login">Masuk dengan Google IPB</button>
           <p role="status" id="auth-message">Memeriksa sesi…</p>
           <a href="/">Kembali ke beranda</a>
         </div>
@@ -69,21 +68,29 @@
             </div>
 
             <div class="archive-filters" data-reveal>
-              <label class="search-control">
-                <span>Cari judul atau kampus</span>
-                <input id="demo-search" type="search" placeholder="Contoh: energi, pangan..." autocomplete="off" />
-              </label>
               <label>
                 <span>Tahun</span>
                 <select id="demo-year"><option value="">Semua tahun</option></select>
               </label>
               <label>
-                <span>Skema PKM</span>
+                <span>Bidang</span>
                 <select id="demo-scheme"><option value="">Semua skema</option></select>
               </label>
               <label>
-                <span>Tahap tertinggi</span>
+                <span>Nama ketua</span>
+                <input id="demo-leader" type="search" placeholder="Cari nama ketua..." autocomplete="off" />
+              </label>
+              <label>
+                <span>Judul</span>
+                <input id="demo-title" type="search" placeholder="Cari judul PKM..." autocomplete="off" />
+              </label>
+              <label>
+                <span>Tahapan</span>
                 <select id="demo-status"><option value="">Semua tahap</option></select>
+              </label>
+              <label>
+                <span>Universitas</span>
+                <select id="demo-campus"><option value="">Semua universitas</option></select>
               </label>
               <button class="clear-filters" id="clear-demo-filters" type="button">Reset filter</button>
             </div>
@@ -95,6 +102,26 @@
             <div class="project-grid" id="demo-projects" data-reveal aria-live="polite"></div>
             <p class="empty-results" id="demo-empty" hidden>Tidak ada judul yang cocok. Coba ubah kata pencarian atau filter.</p>
             <div class="archive-pages"><button class="clear-filters" id="prev-page" type="button" disabled>Sebelumnya</button><button class="clear-filters" id="next-page" type="button" disabled>Berikutnya</button><button class="clear-filters" id="retry-archive" type="button" hidden>Coba lagi</button></div>
+          </section>
+          <section class="demo-archive" id="favorite-projects" aria-labelledby="favorite-projects-title">
+            <div class="demo-archive-heading" data-reveal>
+              <div>
+                <p class="archive-label">BOOKMARK</p>
+                <h2 id="favorite-projects-title">Judul favorit</h2>
+                <p class="demo-help">Judul yang kamu bintangi tersimpan di browser ini.</p>
+              </div>
+              <a href="#demo-archive">Kembali ke arsip</a>
+            </div>
+            <div class="results-heading" data-reveal>
+              <p id="favorite-projects-count" role="status" aria-live="polite">Memuat judul favorit…</p>
+            </div>
+            <div class="project-grid" id="favorite-projects-grid" data-reveal aria-live="polite"></div>
+            <p class="empty-results" id="favorite-projects-empty" hidden>Belum ada judul favorit. Tekan ikon bintang pada judul di arsip untuk menyimpannya.</p>
+            <div class="archive-pages">
+              <button class="clear-filters" id="favorite-prev-page" type="button" disabled>Sebelumnya</button>
+              <button class="clear-filters" id="favorite-next-page" type="button" disabled>Berikutnya</button>
+              <button class="clear-filters" id="favorite-retry" type="button" hidden>Coba lagi</button>
+            </div>
           </section>
         </div>
         <div id="game-loading" class="container" role="status">Memuat progres permainan…</div>
@@ -221,7 +248,11 @@
       </section>
     </main>
     <footer class="site-footer">
-      <div class="container"><strong>PKM Archive</strong><p>Dikembangkan oleh <b>Dwina Sarah Diva</b> dan <b>Rizal Hadi</b>.</p></div>
+      <div class="container">
+        <strong>PKM Archive</strong>
+        <p>Dikembangkan oleh <b>Dwina Sarah Diva</b> dan <b>Rizal Hadi</b>.</p>
+        <p>Jika menemukan bug, hubungi <b>@rijalllhd</b> atau <b>@dwinaadiva</b>.</p>
+      </div>
     </footer>
     <script type="module" src="./dashboard.js"></script>
   </body>

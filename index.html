@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#080d35" />
     <title>PKM Archive — IPB University</title>
+    <link rel="icon" type="image/png" href="./logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -15,9 +16,7 @@
       <nav class="nav container" aria-label="Main navigation">
         <a class="brand" href="#home" aria-label="PKM Archive home">
           <span class="brand-mark">
-            <svg viewBox="0 0 40 40" aria-hidden="true">
-              <path d="M5 11h30v23H5zM3 5h34v7H3zM15 20h10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-            </svg>
+            <img src="./logo.png" alt="" />
           </span>
           <span>PKM <span>Archive</span></span>
         </a>
@@ -114,64 +113,7 @@
               <p class="stats-kicker">SOROTAN ARSIP</p>
               <h3 id="preview-title">Sorotan judul PKM</h3>
             </div>
-            <p id="preview-note" aria-live="polite">Maksimal 3 cuplikan per tahun; arsip lengkap tersedia di dashboard.</p>
-          </div>
-          <div class="archive-filter-panel" data-reveal aria-labelledby="archive-filter-title">
-            <div class="archive-filter-title-row">
-              <h4 id="archive-filter-title">Cari &amp; Filter</h4>
-              <span>Filter hanya mencakup cuplikan pilihan di landing page.</span>
-            </div>
-            <label class="archive-search-field">
-              <span>Pencarian</span>
-              <input id="preview-search" type="search" placeholder="Contoh: limbah kampus:IPB pimnas:ya" autocomplete="off" />
-            </label>
-            <div class="archive-filter-suggestions" aria-label="Contoh pencarian">
-              <span>Coba:</span>
-              <button type="button" data-query-chip="inovasi kesehatan masyarakat">inovasi kesehatan masyarakat</button>
-              <button type="button" data-query-chip="limbah teknologi">limbah teknologi</button>
-              <button type="button" data-query-chip="IoT pertanian">IoT pertanian</button>
-              <button type="button" data-query-chip="limbah kampus:IPB ketua:nama">kombinasi: limbah kampus:IPB ketua:nama</button>
-            </div>
-            <div class="archive-filter-controls">
-              <label>
-                <span>Tahun dari</span>
-                <select id="preview-year-from"><option value="">Semua tahun</option></select>
-              </label>
-              <label>
-                <span>Sampai</span>
-                <select id="preview-year-to"><option value="">Semua tahun</option></select>
-              </label>
-              <label>
-                <span>Universitas</span>
-                <select id="preview-campus"><option value="">Semua universitas</option></select>
-              </label>
-              <label>
-                <span>Urutkan</span>
-                <select id="preview-sort">
-                  <option value="newest">Terbaru</option>
-                  <option value="oldest">Terlama</option>
-                  <option value="title-asc">Judul A–Z</option>
-                  <option value="funding-desc">Nominal tertinggi</option>
-                  <option value="funding-asc">Nominal terendah</option>
-                </select>
-              </label>
-              <label>
-                <span>Min dana (juta Rp)</span>
-                <input id="preview-funding-min" type="number" min="0" step="0.5" placeholder="Tanpa batas" />
-              </label>
-              <label>
-                <span>Max dana (juta Rp)</span>
-                <input id="preview-funding-max" type="number" min="0" step="0.5" placeholder="Tanpa batas" />
-              </label>
-            </div>
-            <div class="archive-scheme-filters">
-              <span>Skema &amp; capaian <small>Pilih satu atau beberapa</small></span>
-              <div id="preview-schemes" role="group" aria-label="Filter beberapa skema PKM dan capaian PIMNAS"></div>
-            </div>
-          </div>
-          <div class="archive-results-toolbar" data-reveal>
-            <p id="preview-results-count" role="status" aria-live="polite"></p>
-            <button type="button" id="preview-reset">Reset filter</button>
+            <p id="preview-note" aria-live="polite">Cuplikan pilihan dari arsip; masuk untuk menelusuri seluruh judul.</p>
           </div>
           <div class="project-grid archive-teasers" data-reveal aria-label="Cuplikan judul PKM terbaru" aria-live="polite"></div>
         </div>
@@ -260,7 +202,11 @@
 
     </main>
     <footer class="site-footer">
-      <div class="container"><strong>PKM Archive</strong><p>Dikembangkan oleh <b>Dwina Sarah Diva</b> dan <b>Rizal Hadi</b>.</p></div>
+      <div class="container">
+        <strong>PKM Archive</strong>
+        <p>Dikembangkan oleh <b>Dwina Sarah Diva</b> dan <b>Rizal Hadi</b>.</p>
+        <p>Jika menemukan bug, hubungi <b>@rijalllhd</b> atau <b>@dwinaadiva</b>.</p>
+      </div>
     </footer>
     <script type="module" src="./script.js"></script>
   </body>

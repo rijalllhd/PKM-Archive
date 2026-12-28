@@ -12,6 +12,14 @@ function readFavoriteIds() {
 
 const favoriteIds = readFavoriteIds();
 
+export function getFavoriteProjectIds() {
+  return [...favoriteIds];
+}
+
+function notifyFavoritesChanged() {
+  window.dispatchEvent(new Event("pkm-favorites-changed"));
+}
+
 function updateFavoriteButton(button) {
   const isFavorite = favoriteIds.has(button.dataset.projectId);
   button.classList.toggle("is-favorite", isFavorite);
@@ -31,6 +39,7 @@ window.addEventListener("storage", (event) => {
   favoriteIds.clear();
   readFavoriteIds().forEach((id) => favoriteIds.add(id));
   syncFavoriteButtons();
+  notifyFavoritesChanged();
 });
 
 function createFavoriteButton(projectId) {
@@ -55,6 +64,7 @@ function createFavoriteButton(projectId) {
     favoriteIds.clear();
     nextFavorites.forEach((id) => favoriteIds.add(id));
     syncFavoriteButtons();
+    notifyFavoritesChanged();
   });
 
   updateFavoriteButton(button);
@@ -237,6 +247,13 @@ function formatProjectTitle(value) {
     .replace("InsectsasFu dtaunr eFoo-d", "Insects as Future Food");
 }
 
+function formatPkp2Date(value) {
+  if (typeof value !== "string") return String(value);
+  const date = new Date(`${value}T00:00:00`);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+}
+
 export function createProjectCard(project, { dark = false } = {}) {
   const card = document.createElement("article");
   card.className = `project-card${dark ? " project-card--dark" : ""}`;
@@ -311,23 +328,38 @@ export function createProjectCard(project, { dark = false } = {}) {
     information.append(award);
   }
 
-  const footer = document.createElement("div");
-  footer.className = "project-card-footer";
-  if (project.status) {
-    const status = document.createElement("span");
-    status.className = "project-status";
-    status.textContent = project.status.replace(/_/g, " ");
-    footer.append(status);
+  const pkp2Entries = [
+    ["Tanggal", project.pkp2?.date, formatPkp2Date],
+    ["Kode room", project.pkp2?.roomCode],
+    ["Urutan", project.pkp2?.sequence],
+    ["Jam", project.pkp2?.time],
+  ].filter(([, value]) => value !== null && value !== undefined && String(value).trim() !== "");
+  let pkp2Details;
+  if (pkp2Entries.length) {
+    pkp2Details = document.createElement("div");
+    pkp2Details.className = "project-pkp2-details";
+    pkp2Details.setAttribute("aria-label", "Jadwal PKP2");
+
+    const heading = document.createElement("strong");
+    heading.className = "project-pkp2-heading";
+    heading.textContent = "Jadwal PKP2";
+    pkp2Details.append(heading);
+
+    const details = document.createElement("div");
+    details.className = "project-pkp2-fields";
+    pkp2Entries.forEach(([label, value, formatter]) => {
+      const field = document.createElement("span");
+      const fieldLabel = document.createElement("strong");
+      fieldLabel.textContent = label;
+      const fieldValue = document.createElement("span");
+      fieldValue.textContent = formatter ? formatter(value) : String(value);
+      field.append(fieldLabel, fieldValue);
+      details.append(field);
+    });
+    pkp2Details.append(details);
   }
 
-  if (project.scheme) {
-    const related = document.createElement("a");
-    related.className = "project-related-link";
-    related.href = `./dashboard.html?scheme=${encodeURIComponent(project.scheme)}#demo-archive`;
-    related.textContent = "Jelajahi skema ini";
-    footer.append(related);
-  }
-
-  card.append(top, title, information, footer);
+  card.append(top, title, information);
+  if (pkp2Details) card.append(pkp2Details);
   return card;
 }

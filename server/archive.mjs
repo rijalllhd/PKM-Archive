@@ -22,6 +22,12 @@ export function getCatalog() {
       isPimnas: ["pimnas", "pemenang"].includes(tahap_tertinggi) || Boolean(timeline?.some(entry => entry.tahap === "pimnas")),
       teamAwards: record.hasil_pimnas || [],
       individualAwards: (record.penghargaan_individu || []).map(({ nama, penghargaan }) => ({ nama, penghargaan })),
+      pkp2: {
+        date: record.tanggal,
+        roomCode: record.kode_room,
+        sequence: record.urutan,
+        time: record.jam,
+      },
     };
     schemes.add(bidang);
     stages.add(tahap_tertinggi);
@@ -55,6 +61,7 @@ export function getCatalog() {
   };
   const summary = {
     total: rows.length, years, schemes: [...schemes].sort(), stages: [...stages].sort(),
+    campuses: [...new Set(rows.map(({ row }) => row.campus))].sort((a, b) => a.localeCompare(b, "id")),
     coverage: metadata?.cakupan_terbatas, metrics,
     landingPreview: Object.values(years).flatMap(({ preview }) => preview)
       .sort((a, b) => b.year - a.year),
@@ -68,12 +75,26 @@ export function getCatalog() {
 export function searchArchive(params) {
   const { rows } = getCatalog();
   const query = (params.get("q") || "").trim().toLowerCase();
+  const title = (params.get("title") || "").trim().toLowerCase();
+  const leader = (params.get("leader") || "").trim().toLowerCase();
+  const campus = (params.get("university") || params.get("campus") || "").trim().toLowerCase();
   const year = params.get("year");
   const scheme = params.get("scheme");
   const status = params.get("status");
+  const requestedIds = new Set(params.getAll("id"));
+  const stageRank = new Map([["pendanaan", 1], ["insentif", 1], ["pimnas", 2], ["pemenang", 3]]);
+  const selectedStageRank = stageRank.get(status);
   const matches = rows.filter(({ row, search }) =>
-    (!year || String(row.year) === year) && (!scheme || row.scheme === scheme)
-    && (!status || row.status === status) && (!query || search.includes(query)));
+    (!requestedIds.size || requestedIds.has(String(row.id)))
+    && (!year || String(row.year) === year)
+    && (!scheme || row.scheme === scheme)
+    && (!status || (selectedStageRank
+      ? stageRank.get(row.status) >= selectedStageRank
+      : row.status === status))
+    && (!title || row.title.toLowerCase().includes(title))
+    && (!leader || (row.leader || "").toLowerCase().includes(leader))
+    && (!campus || row.campus.toLowerCase() === campus)
+    && (!query || search.includes(query)));
   const size = 12;
   const pages = Math.max(1, Math.ceil(matches.length / size));
   const page = Math.max(1, Math.min(pages, Math.floor(Number(params.get("page"))) || 1));

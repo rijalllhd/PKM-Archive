@@ -6,6 +6,15 @@ import archive from "./api/archive.mjs";
 export default defineConfig(({ mode }) => {
   process.env.VITE_FIREBASE_PROJECT_ID ??= loadEnv(mode, process.cwd()).VITE_FIREBASE_PROJECT_ID || "";
   function serveArchive(server) {
+    server.middlewares.use((req, res, next) => {
+      const pathname = new URL(req.url || "/", "http://localhost").pathname.toLowerCase();
+      if (pathname === "/data" || pathname.startsWith("/data/")) {
+        res.statusCode = 404;
+        res.end();
+        return;
+      }
+      next();
+    });
     server.middlewares.use("/api/archive", archive);
   }
   return {

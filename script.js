@@ -276,8 +276,8 @@ function getFilteredPreviews() {
   const fromYear = Number(previewYearFrom?.value) || null;
   const toYear = Number(previewYearTo?.value) || null;
   const campus = previewCampus?.value || "";
-  const minimumFunding = previewFundingMin?.value === "" ? null : Number(previewFundingMin?.value) * 1_000_000;
-  const maximumFunding = previewFundingMax?.value === "" ? null : Number(previewFundingMax?.value) * 1_000_000;
+  const minimumFunding = previewFundingMin?.value ? Number(previewFundingMin.value) * 1_000_000 : null;
+  const maximumFunding = previewFundingMax?.value ? Number(previewFundingMax.value) * 1_000_000 : null;
   const filtered = pool.filter((item) => {
     const funding = Number.isFinite(item.funding) && item.funding > 0 ? item.funding : null;
     return matchesSearchFilters(item, parsedQuery, previewState.schemes)
@@ -349,7 +349,7 @@ function renderLandingPreviews() {
 
   if (previewTitle) previewTitle.textContent = "Sorotan judul PKM";
   if (previewNote) {
-    previewNote.textContent = `Maksimal 3 cuplikan umum dan 3 cuplikan PIMNAS per tahun dari ${summary.metrics.yearStart}–${summary.metrics.yearEnd}; arsip lengkap tersedia di dashboard.`;
+    previewNote.textContent = "Cuplikan pilihan; arsip lengkap tersedia di dashboard.";
   }
   teasersContainer.setAttribute("aria-label", "Cuplikan judul PKM");
   if (previewResultsCount) {
